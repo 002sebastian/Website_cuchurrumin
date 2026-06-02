@@ -1,0 +1,403 @@
+/* App shell: portada, menu lateral y secciones principales. */
+
+.oculto-app {
+  display: none !important;
+}
+
+.portada-inicial {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.95), transparent 28%),
+    radial-gradient(circle at 78% 18%, rgba(249, 168, 201, 0.42), transparent 30%),
+    linear-gradient(145deg, #fff0f7 0%, #fce7f3 45%, #e9d5ff 100%);
+}
+
+.portada-brillos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(190, 24, 93, 0.16) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.7) 0 3px, transparent 4px);
+  background-position: 0 0, 34px 48px;
+  background-size: 92px 92px, 128px 128px;
+  animation: brillosPortada 18s linear infinite;
+}
+
+@keyframes brillosPortada {
+  from { transform: translateY(0); }
+  to { transform: translateY(-92px); }
+}
+
+.portada-contenido {
+  width: min(100%, 620px);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.portada-etiqueta,
+.regalo-etiqueta {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--texto-medio);
+}
+
+.portada-contenido h1 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.6rem, 10vw, 5.6rem);
+  line-height: 1.08;
+  color: var(--rosa-fuerte);
+  text-shadow: 3px 5px 0 rgba(244, 114, 182, 0.16);
+}
+
+.portada-subtitulo {
+  font-size: clamp(1.05rem, 3.4vw, 1.35rem);
+  color: var(--texto-oscuro);
+  line-height: 1.7;
+}
+
+.btn-portada {
+  margin-top: clamp(38px, 12vh, 96px);
+  min-height: 52px;
+  padding: 14px 44px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--rosa-fuerte), #7c3aed);
+  color: white;
+  font-family: var(--fuente-titulo);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 14px 36px rgba(190, 24, 93, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-portada:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 44px rgba(190, 24, 93, 0.34);
+}
+
+.experiencia-principal {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  background: #fff7fb;
+  transition: grid-template-columns 0.25s ease;
+}
+
+.experiencia-principal.menu-colapsado {
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+
+.menu-lateral {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 18px 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border-right: 1px solid rgba(190, 24, 93, 0.12);
+  box-shadow: 8px 0 34px rgba(190, 24, 93, 0.08);
+  backdrop-filter: blur(16px);
+  transition: width 0.25s ease, padding 0.25s ease;
+}
+
+.menu-cabecera,
+.menu-marca,
+.menu-opcion {
+  display: flex;
+  align-items: center;
+}
+
+.menu-cabecera {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.menu-marca {
+  min-width: 0;
+  gap: 12px;
+  color: var(--rosa-fuerte);
+  font-weight: 900;
+}
+
+.menu-logo,
+.menu-icono {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  border-radius: 14px;
+  background: var(--rosa-claro);
+}
+
+.menu-logo svg,
+.menu-icono svg,
+.btn-menu-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu-logo svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.menu-identidad {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-titulo {
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.menu-subtitulo {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--texto-medio);
+}
+
+.btn-menu-toggle {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid rgba(190, 24, 93, 0.16);
+  border-radius: 14px;
+  background: white;
+  color: var(--rosa-fuerte);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.menu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-opcion {
+  width: 100%;
+  gap: 10px;
+  min-height: 50px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--texto-oscuro);
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-opcion:hover,
+.menu-opcion.activa {
+  background: linear-gradient(135deg, #fce7f3, #f3e8ff);
+  color: var(--rosa-fuerte);
+}
+
+.menu-lateral.colapsado {
+  width: 76px;
+  padding-inline: 10px;
+}
+
+.menu-lateral.colapsado .menu-marca {
+  display: none;
+}
+
+.menu-lateral.colapsado .menu-titulo,
+.menu-lateral.colapsado .menu-subtitulo,
+.menu-lateral.colapsado .menu-texto,
+.menu-lateral.colapsado .menu-toggle-text {
+  display: none;
+}
+
+.menu-lateral.colapsado .menu-cabecera,
+.menu-lateral.colapsado .menu-opcion {
+  justify-content: center;
+}
+
+.menu-lateral.colapsado .btn-menu-toggle {
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+  align-self: center;
+}
+
+.btn-menu-toggle:focus-visible,
+.menu-opcion:focus-visible {
+  outline: 3px solid rgba(190, 24, 93, 0.35);
+  outline-offset: 3px;
+}
+
+.contenido-principal {
+  min-width: 0;
+  min-height: 100dvh;
+}
+
+.section-view {
+  display: none;
+  min-height: 100dvh;
+}
+
+.section-view.activa {
+  display: block;
+}
+
+.seccion-regalo {
+  padding: clamp(28px, 6vw, 72px);
+  background:
+    radial-gradient(circle at 78% 20%, rgba(192, 132, 252, 0.18), transparent 28%),
+    linear-gradient(150deg, #fff7fb, #fdf4ff 55%, #eef2ff);
+}
+
+.regalo-contenido {
+  min-height: calc(100dvh - clamp(56px, 12vw, 144px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 720px;
+}
+
+.regalo-contenido h2 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 7vw, 4.3rem);
+  line-height: 1.12;
+  color: var(--rosa-fuerte);
+}
+
+.regalo-contenido p {
+  max-width: 56ch;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.75;
+  color: var(--texto-medio);
+}
+
+.tarjeta-vuelo {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 420px);
+  padding: 18px;
+  border: 1px solid rgba(190, 24, 93, 0.16);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 16px 40px rgba(190, 24, 93, 0.12);
+}
+
+.vuelo-icono {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 54px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fce7f3, #e9d5ff);
+  font-size: 1.8rem;
+}
+
+.vuelo-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--texto-medio);
+}
+
+.tarjeta-vuelo strong {
+  display: block;
+  margin-top: 3px;
+  color: var(--texto-oscuro);
+}
+
+@media (max-width: 760px) {
+  .experiencia-principal {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .menu-lateral {
+    width: 72px;
+    padding-inline: 9px;
+  }
+
+  .menu-lateral .menu-titulo,
+  .menu-lateral .menu-subtitulo,
+  .menu-lateral .menu-toggle-text,
+  .menu-lateral .menu-texto {
+    display: none;
+  }
+
+  .menu-lateral:not(.colapsado) {
+    position: fixed;
+    width: min(82vw, 260px);
+    padding-inline: 14px;
+  }
+
+  .menu-lateral:not(.colapsado) .menu-titulo,
+  .menu-lateral:not(.colapsado) .menu-subtitulo,
+  .menu-lateral:not(.colapsado) .menu-toggle-text,
+  .menu-lateral:not(.colapsado) .menu-texto {
+    display: inline;
+  }
+
+  .menu-lateral.colapsado {
+    width: 72px;
+  }
+
+  .menu-lateral .menu-opcion {
+    justify-content: center;
+  }
+
+  .menu-lateral:not(.colapsado) .menu-cabecera {
+    align-items: stretch;
+  }
+
+  .menu-lateral:not(.colapsado) .menu-opcion {
+    justify-content: flex-start;
+  }
+
+  .portada-inicial {
+    padding: 22px;
+  }
+
+  .regalo-contenido {
+    align-items: center;
+    text-align: center;
+  }
+}

@@ -1,6 +1,6 @@
 # Website Cuchurrumin
 
-Pagina web estatica romantica, responsive y animada, pensada para publicarse en GitHub Pages.
+Pagina web estatica romantica, responsive y animada, pensada para publicarse en GitHub Pages. Incluye una portada inicial, un menu lateral colapsable, la experiencia de cumpleanos existente y una seccion preparada para una futura sorpresa de viaje.
 
 ## Tecnologia
 
@@ -20,8 +20,10 @@ No requiere Node.js, npm, Vite, React, backend ni paso de build.
 .
 |-- index.html
 |-- css/
+|   |-- app-shell.css
 |   `-- style.css
 |-- js/
+|   |-- layout.js
 |   |-- animaciones.js
 |   `-- app.js
 |-- assets/
@@ -30,6 +32,20 @@ No requiere Node.js, npm, Vite, React, backend ni paso de build.
 |       `-- Boldins.ttf
 `-- README.md
 ```
+
+## Secciones
+
+- Portada inicial: bienvenida romantica con boton `Mojarra`.
+- Cumpleanos: contiene la experiencia original con navegacion, juego, contador, modales y animaciones.
+- Regalo / Vuelo: espacio base para desarrollar despues la sorpresa de los tiquetes.
+
+## Organizacion de archivos
+
+- `css/app-shell.css`: portada, menu lateral, layout principal y seccion Regalo / Vuelo.
+- `css/style.css`: estilos de la experiencia de cumpleanos.
+- `js/layout.js`: portada, menu lateral y cambio entre secciones principales.
+- `js/app.js`: flujo interno de la experiencia de cumpleanos.
+- `js/animaciones.js`: efectos decorativos compartidos por cumpleanos.
 
 ## Probar localmente
 

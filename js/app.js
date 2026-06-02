@@ -80,8 +80,7 @@ function irAPantalla(idDestino) {
    PANTALLA 1 — BIENVENIDA
 ════════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
-  // Iniciar corazones de la bienvenida
-  iniciarCorazonesFondo();
+  configurarLayoutPrincipal();
 
   // Botón entrar
   document.getElementById('btnEntrar').addEventListener('click', () => {
@@ -123,7 +122,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === document.getElementById('modalSorpresa')) cerrarModal();
   });
 });
-
 
 /* ════════════════════════════════════════════════
    PANTALLA 2 — CARTA INTERACTIVA

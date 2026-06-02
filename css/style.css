@@ -17,7 +17,7 @@
 ════════════════════════════════════════════════ */
 :root {
   /* Colores */
-  --rosa-fuerte:  #f472b6;
+  --rosa-fuerte:  #be185d;
   --rosa-medio:   #f9a8c9;
   --rosa-claro:   #fce7f3;
   --rosa-palido:  #fff0f7;
@@ -485,8 +485,9 @@ img { max-width: 100%; height: auto; }
   position: absolute; font-size: clamp(1.6rem, 5vw, 2.2rem);
   cursor: pointer; transition: transform 0.1s ease;
   user-select: none; animation: aparecer 0.2s ease;
-  /* Área táctil extra para móvil */
-  padding: 6px;
+  display: grid; place-items: center;
+  min-width: 44px; min-height: 44px;
+  padding: 10px;
   touch-action: manipulation;
 }
 
@@ -616,8 +617,8 @@ img { max-width: 100%; height: auto; }
   animation: lloverCorazon linear infinite; opacity: 0.7;
 }
 @keyframes lloverCorazon {
-  0%   { top: -60px;  opacity: 0.8; transform: rotate(0deg) scale(0.8); }
-  100% { top: 110vh;  opacity: 0;   transform: rotate(30deg) scale(1.2); }
+  0%   { opacity: 0.8; transform: translateY(0) rotate(0deg) scale(0.8); }
+  100% { opacity: 0;   transform: translateY(120vh) rotate(30deg) scale(1.2); }
 }
 
 
@@ -681,4 +682,36 @@ img { max-width: 100%; height: auto; }
   .carta-papel::before { display: none; }
   .decoracion-lateral  { display: none; }
   .contador-tarjeta  { min-width: 60px; padding: 12px 8px; }
+}
+
+@media (max-width: 420px) {
+  .botones-sorpresa {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+
+  .contador-contenedor {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 320px);
+  }
+
+  .contador-corazon {
+    display: none;
+  }
+
+  .contador-tarjeta {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
 }

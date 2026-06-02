@@ -35,6 +35,9 @@ function irAPantalla(idDestino) {
   if (Estado.pantallaActual === 'pantalla-final') {
     detenerLluviaFinal();
   }
+  if (Estado.pantallaActual === 'pantalla-contador') {
+    detenerContador();
+  }
 
   // Mostrar la nueva pantalla
   const destino = document.getElementById(idDestino);
@@ -44,7 +47,8 @@ function irAPantalla(idDestino) {
   Estado.pantallaActual = idDestino;
 
   // Scroll al tope
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reducirMovimiento ? 'auto' : 'smooth' });
 
   // Efectos especiales por pantalla
   switch (idDestino) {
@@ -54,6 +58,10 @@ function irAPantalla(idDestino) {
 
     case 'pantalla-carta':
       setTimeout(iniciarAnimacionCarta, 500);
+      break;
+
+    case 'pantalla-juego':
+      resetearJuegoUI();
       break;
 
     case 'pantalla-contador':
@@ -108,7 +116,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── PANTALLA 6: FINAL ──
   document.getElementById('btnVolver').addEventListener('click', () => {
     irAPantalla('pantalla-bienvenida');
-    setTimeout(iniciarCorazonesFondo, 500);
   });
 
   // Cerrar modal al hacer clic fuera
@@ -142,7 +149,7 @@ function configurarBotonesSorpresa() {
 
   botones.forEach(btn => {
     btn.addEventListener('click', () => {
-      const mensaje = btn.dataset.mensaje;
+      const mensaje = (btn.dataset.mensaje || '').trim();
       const emoji   = btn.dataset.emoji;
 
       // Pequeño efecto de "explosión" en el botón
@@ -212,8 +219,10 @@ function crearCorazonJuego() {
   // Posición aleatoria dentro del área (con margen)
   const areaRect = area.getBoundingClientRect();
   const margen = 40;
-  el.style.left = margen + Math.random() * (areaRect.width - margen * 2) + 'px';
-  el.style.top  = margen + Math.random() * (areaRect.height - margen * 2) + 'px';
+  const anchoDisponible = Math.max(areaRect.width - margen * 2, 0);
+  const altoDisponible = Math.max(areaRect.height - margen * 2, 0);
+  el.style.left = margen + Math.random() * anchoDisponible + 'px';
+  el.style.top  = margen + Math.random() * altoDisponible + 'px';
 
   // Desaparecer solos después de 2-3 segundos
   const timeout = setTimeout(() => {
@@ -267,16 +276,26 @@ function terminarJuego() {
 
 function detenerJuego() {
   Estado.juegoActivo = false;
-  if (Estado.juegoInterval) clearInterval(Estado.juegoInterval);
+  if (Estado.juegoInterval) {
+    clearInterval(Estado.juegoInterval);
+    Estado.juegoInterval = null;
+  }
   document.querySelectorAll('.corazon-juego').forEach(el => el.remove());
 }
 
 function reiniciarJuego() {
+  resetearJuegoUI();
+}
+
+function resetearJuegoUI() {
+  detenerJuego();
+  Estado.puntosJuego = 0;
+  Estado.tiempoJuego = TIEMPO_TOTAL;
+
   document.getElementById('juegoFin').classList.add('oculto');
   document.getElementById('juegoInicio').classList.remove('oculto');
 
-  document.getElementById('puntos').textContent = '0';
-  document.getElementById('tiempoJuego').textContent = TIEMPO_TOTAL;
+  actualizarUI_Juego();
 }
 
 
@@ -318,4 +337,11 @@ function iniciarContador() {
 
   actualizar(); // llamada inmediata
   _intervaloContador = setInterval(actualizar, 1000);
+}
+
+function detenerContador() {
+  if (_intervaloContador) {
+    clearInterval(_intervaloContador);
+    _intervaloContador = null;
+  }
 }

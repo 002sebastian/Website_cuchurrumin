@@ -8,6 +8,9 @@
    CORAZONES FLOTANTES — Pantalla de bienvenida
 ────────────────────────────────────────────── */
 function iniciarCorazonesFondo() {
+  detenerCorazonesFondo();
+  if (prefiereReducirMovimiento()) return;
+
   const contenedor = document.getElementById('corazonesFondo');
   if (!contenedor) return;
 
@@ -47,6 +50,7 @@ function iniciarCorazonesFondo() {
 function detenerCorazonesFondo() {
   if (window._intervaloCorazones) {
     clearInterval(window._intervaloCorazones);
+    window._intervaloCorazones = null;
   }
   const contenedor = document.getElementById('corazonesFondo');
   if (contenedor) contenedor.innerHTML = '';
@@ -57,6 +61,9 @@ function detenerCorazonesFondo() {
    LLUVIA ESPECIAL — Pantalla final
 ────────────────────────────────────────────── */
 function iniciarLluviaFinal() {
+  detenerLluviaFinal();
+  if (prefiereReducirMovimiento()) return;
+
   const contenedor = document.getElementById('lluviaFinal');
   if (!contenedor) return;
 
@@ -95,7 +102,10 @@ function crearCorazonLluvia(contenedor, emojis, delay) {
 }
 
 function detenerLluviaFinal() {
-  if (window._intervaloLluvia) clearInterval(window._intervaloLluvia);
+  if (window._intervaloLluvia) {
+    clearInterval(window._intervaloLluvia);
+    window._intervaloLluvia = null;
+  }
   const contenedor = document.getElementById('lluviaFinal');
   if (contenedor) contenedor.innerHTML = '';
 }
@@ -105,6 +115,8 @@ function detenerLluviaFinal() {
    PARTÍCULA DE PUNTOS — Juego
 ────────────────────────────────────────────── */
 function mostrarParticulaPuntos(x, y) {
+  if (prefiereReducirMovimiento()) return;
+
   const el = document.createElement('span');
   el.textContent = '+1 💕';
   el.style.cssText = `
@@ -142,6 +154,8 @@ function mostrarParticulaPuntos(x, y) {
    EFECTO CONFETTI DE CORAZONES — Celebración
 ────────────────────────────────────────────── */
 function confettiCorazones(cantidad = 24) {
+  if (prefiereReducirMovimiento()) return;
+
   const emojis = ['💕', '💖', '🌸', '✨', '🎉', '💝'];
   for (let i = 0; i < cantidad; i++) {
     setTimeout(() => {
@@ -174,4 +188,8 @@ function confettiCorazones(cantidad = 24) {
     `;
     document.head.appendChild(style);
   }
+}
+
+function prefiereReducirMovimiento() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }

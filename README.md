@@ -21,9 +21,11 @@ No requiere Node.js, npm, Vite, React, backend ni paso de build.
 |-- index.html
 |-- css/
 |   |-- app-shell.css
+|   |-- vuelo.css
 |   `-- style.css
 |-- js/
 |   |-- layout.js
+|   |-- vuelo.js
 |   |-- animaciones.js
 |   `-- app.js
 |-- assets/
@@ -42,8 +44,10 @@ No requiere Node.js, npm, Vite, React, backend ni paso de build.
 ## Organizacion de archivos
 
 - `css/app-shell.css`: portada, menu lateral, layout principal y seccion Regalo / Vuelo.
+- `css/vuelo.css`: experiencia visual e interactiva de Regalo / Vuelo.
 - `css/style.css`: estilos de la experiencia de cumpleanos.
 - `js/layout.js`: portada, menu lateral y cambio entre secciones principales.
+- `js/vuelo.js`: pasos, carrusel, revelacion y microinteracciones de Regalo / Vuelo.
 - `js/app.js`: flujo interno de la experiencia de cumpleanos.
 - `js/animaciones.js`: efectos decorativos compartidos por cumpleanos.
 

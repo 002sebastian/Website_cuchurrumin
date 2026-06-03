@@ -6,6 +6,7 @@
   <title>Para ti, mi amor 💕</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/app-shell.css" />
+  <link rel="stylesheet" href="css/vuelo.css" />
   <!--
     TIPOGRAFÍA PERSONALIZADA:
     Boldins.ttf / Boldins.otf → cargada desde assets/fonts/
@@ -330,15 +331,135 @@
       </section>
 
       <section id="seccionRegalo" class="section-view seccion-regalo" data-vista="regalo">
-        <div class="regalo-contenido">
-          <p class="regalo-etiqueta">Proxima sorpresa</p>
-          <h2>Un regalo esta esperando por ti...</h2>
-          <p>Muy pronto descubriras hacia donde nos lleva este vuelo.</p>
-          <div class="tarjeta-vuelo" aria-label="Vista previa de regalo de vuelo">
-            <span class="vuelo-icono" aria-hidden="true">✈️</span>
-            <div>
-              <span class="vuelo-label">Destino</span>
-              <strong>Reservado para despues</strong>
+        <div class="vuelo-experiencia" id="vueloExperiencia">
+          <div class="vuelo-cielo" aria-hidden="true">
+            <span class="vuelo-estrella estrella-a"></span>
+            <span class="vuelo-estrella estrella-b"></span>
+            <span class="vuelo-estrella estrella-c"></span>
+          </div>
+
+          <div class="vuelo-panel">
+            <div class="vuelo-progreso" aria-label="Progreso de descubrimiento del regalo">
+              <span class="vuelo-punto activo" data-vuelo-punto="0">1</span>
+              <span class="vuelo-punto" data-vuelo-punto="1">2</span>
+              <span class="vuelo-punto" data-vuelo-punto="2">3</span>
+              <span class="vuelo-punto" data-vuelo-punto="3">4</span>
+              <span class="vuelo-punto" data-vuelo-punto="4">5</span>
+            </div>
+
+            <div class="vuelo-ruta-visual" aria-hidden="true">
+              <span class="ruta-ciudad">BOG</span>
+              <span class="ruta-linea"><span class="ruta-avion">✈</span></span>
+              <span class="ruta-ciudad">CTG</span>
+              <span class="ruta-linea segunda"><span class="ruta-avion">✈</span></span>
+              <span class="ruta-ciudad">MAD</span>
+            </div>
+
+            <article class="vuelo-paso activo" data-vuelo-paso="0">
+              <p class="vuelo-etiqueta">Pista guardada</p>
+              <h2>Hay un regalo guardado para ti...</h2>
+              <p>No cabe en una caja, pero si en nuestro baul de recuerdos.</p>
+              <button class="btn-vuelo" type="button" data-vuelo-siguiente>Empezar a descubrir</button>
+            </article>
+
+            <article class="vuelo-paso" data-vuelo-paso="1">
+              <p class="vuelo-etiqueta">Primera pista</p>
+              <h2>Todo comienza en casa, bajo el cielo de Bogota.</h2>
+              <div class="pista-grid">
+                <div><span>Origen</span><strong>BOG</strong><small>El Dorado, Colombia</small></div>
+                <div><span>Salida</span><strong>1 Ago 2026</strong><small>8:15 p. m.</small></div>
+              </div>
+              <button class="btn-vuelo" type="button" data-vuelo-siguiente>Seguir la ruta</button>
+            </article>
+
+            <article class="vuelo-paso" data-vuelo-paso="2">
+              <p class="vuelo-etiqueta">Una pausa especial</p>
+              <h2>Antes de cruzar el oceano, una pausa junto al Caribe.</h2>
+              <div class="pista-grid">
+                <div><span>Escala tecnica</span><strong>CTG</strong><small>Cartagena de Indias</small></div>
+                <div><span>Tiempo</span><strong>1 h 30 min</strong><small>Esperamos a bordo</small></div>
+              </div>
+              <button class="btn-vuelo" type="button" data-vuelo-siguiente>Cruzar el oceano</button>
+            </article>
+
+            <article class="vuelo-paso" data-vuelo-paso="3">
+              <p class="vuelo-etiqueta">Tercera pista</p>
+              <h2>Al otro lado nos espera Madrid.</h2>
+              <div class="pista-grid">
+                <div><span>Destino</span><strong>MAD</strong><small>Madrid, Espana</small></div>
+                <div><span>Llegada</span><strong>2 Ago 2026</strong><small>4:00 p. m.</small></div>
+              </div>
+              <button class="btn-vuelo btn-revelar" type="button" data-vuelo-siguiente>Revelar mi regalo</button>
+            </article>
+
+            <article class="vuelo-paso" data-vuelo-paso="4">
+              <p class="vuelo-etiqueta">Revelacion</p>
+              <h2>Tu regalo es un vuelo hacia una nueva historia juntos.</h2>
+              <div class="boarding-pass" aria-label="Boarding pass decorativo">
+                <div class="boarding-main">
+                  <span class="boarding-label">Plus Ultra Lineas Aereas</span>
+                  <strong>cuchurrumina</strong>
+                  <div class="boarding-route"><span>BOG</span><i>via CTG</i><span>MAD</span></div>
+                  <div class="boarding-meta">
+                    <span>Vuelo <strong>PU 221</strong></span>
+                    <span>Clase <strong>Economy</strong></span>
+                    <span>Duracion <strong>12 h 45 min</strong></span>
+                  </div>
+                </div>
+                <div class="boarding-side">
+                  <span>Salida</span><strong>1 Ago<br>8:15 p. m.</strong>
+                  <span>Llegada</span><strong>2 Ago<br>4:00 p. m.</strong>
+                </div>
+              </div>
+              <div class="codigos-privados" aria-label="Codigos de reserva enmascarados">
+                <!-- No subir codigos reales completos a GitHub publico. Usar siempre valores enmascarados. -->
+                <span>Documento: 00••••••</span>
+                <span>Localizador: 6867••••••••</span>
+                <span>PNR: QX••••</span>
+                <span>eTicket: 6639••••••••</span>
+              </div>
+              <button class="btn-vuelo" type="button" data-vuelo-detalles>Ver detalles del viaje</button>
+            </article>
+          </div>
+
+          <section class="vuelo-detalles" id="vueloDetalles" aria-live="polite">
+            <div class="detalles-cabecera">
+              <p class="vuelo-etiqueta">Detalles del viaje</p>
+              <h3>No es solo un vuelo. Es una nueva memoria para nuestro baul.</h3>
+            </div>
+
+            <div class="detalle-carrusel">
+              <button class="detalle-nav" type="button" data-detalle-prev aria-label="Detalle anterior">‹</button>
+              <article class="detalle-card activa" data-detalle-card="0">
+                <span>Horarios</span>
+                <h4>Dos cielos, una aventura</h4>
+                <p>Cuando salgamos de Bogota a las 8:15 p. m., en Espana ya seran las 3:15 a. m. del domingo.</p>
+              </article>
+              <article class="detalle-card" data-detalle-card="1">
+                <span>Equipaje</span>
+                <h4>Todo listo para irnos</h4>
+                <p>Incluye articulo personal de 5 kg, equipaje de mano de 10 kg y 2 maletas de bodega de 23 kg cada una.</p>
+              </article>
+              <article class="detalle-card" data-detalle-card="2">
+                <span>Aeropuerto</span>
+                <h4>Checklist de salida</h4>
+                <p>Llegar 3 horas antes, llevar documentos, revisar medidas del equipaje y guardar espacio para recuerdos.</p>
+              </article>
+              <article class="detalle-card" data-detalle-card="3">
+                <span>Importante</span>
+                <h4>Notas discretas</h4>
+                <p>El tiquete permite cambios antes del viaje con cargos. No es reembolsable.</p>
+              </article>
+              <button class="detalle-nav" type="button" data-detalle-next aria-label="Siguiente detalle">›</button>
+            </div>
+
+            <div class="vuelo-cierre">
+              <p>No es solo un tiquete.<br>Es una promesa de aventura,<br>una nueva pagina para nosotros,<br>y otro recuerdo para guardar en nuestro baul.</p>
+              <button class="btn-vuelo secundario" type="button" data-vuelo-reiniciar>Volver a ver la ruta</button>
+              <button class="btn-vuelo info" type="button" data-info-toggle>Mostrar informacion importante</button>
+              <div class="info-importante" id="infoImportante" hidden>
+                <p>Recuerda: los codigos reales no deben publicarse completos. Esta pagina usa datos enmascarados por privacidad.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -349,5 +470,6 @@
   <script src="js/animaciones.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/vuelo.js"></script>
 </body>
 </html>

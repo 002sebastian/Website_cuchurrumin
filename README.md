@@ -24,6 +24,12 @@ No requiere Node.js, npm, Vite, React, backend ni paso de build.
 |   |-- vuelo.css
 |   `-- style.css
 |-- js/
+|   |-- secciones/
+|   |   |-- portada.js
+|   |   |-- menu.js
+|   |   |-- cumpleanos.js
+|   |   `-- regalo-vuelo.js
+|   |-- secciones.js
 |   |-- layout.js
 |   |-- vuelo.js
 |   |-- animaciones.js
@@ -46,6 +52,11 @@ No requiere Node.js, npm, Vite, React, backend ni paso de build.
 - `css/app-shell.css`: portada, menu lateral, layout principal y seccion Regalo / Vuelo.
 - `css/vuelo.css`: experiencia visual e interactiva de Regalo / Vuelo.
 - `css/style.css`: estilos de la experiencia de cumpleanos.
+- `js/secciones/portada.js`: HTML de la portada inicial.
+- `js/secciones/menu.js`: HTML del menu lateral `Baulito recuerdos`.
+- `js/secciones/cumpleanos.js`: HTML de la experiencia Cumpleanos.
+- `js/secciones/regalo-vuelo.js`: HTML de la experiencia Regalo / Vuelo.
+- `js/secciones.js`: cargador que arma la pagina desde los fragmentos anteriores.
 - `js/layout.js`: portada, menu lateral y cambio entre secciones principales.
 - `js/vuelo.js`: pasos, carrusel, revelacion y microinteracciones de Regalo / Vuelo.
 - `js/app.js`: flujo interno de la experiencia de cumpleanos.
@@ -73,5 +84,7 @@ https://002sebastian.github.io/Website_cuchurrumin/
 ## Notas de mantenimiento
 
 - Las rutas de CSS, JS y fuentes son relativas para mantener compatibilidad con GitHub Pages.
+- `index.html` es solo la entrada principal. Para editar contenido, usa los archivos en `js/secciones/`.
+- Los fragmentos de `js/secciones/` usan template strings para funcionar sin `fetch`, sin modulos y sin servidor local.
 - Algunas imagenes se cargan desde `pngimg.com`; para maxima estabilidad, conviene moverlas a `assets/img/` y referenciarlas localmente.
 - Si se agregan archivos de prueba o respaldos, mantenlos fuera del despliegue.

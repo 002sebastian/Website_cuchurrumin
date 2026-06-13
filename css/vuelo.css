@@ -2,22 +2,23 @@
 
 .seccion-regalo {
   overflow: hidden;
-  --vuelo-tinta: #3f2440;
-  --vuelo-noche: #312e81;
-  --vuelo-magenta: #be185d;
-  --vuelo-violeta: #7c3aed;
+  --vuelo-tinta: #35223a;
+  --vuelo-noche: #273469;
+  --vuelo-magenta: #b01858;
+  --vuelo-violeta: #6d4bd8;
   --vuelo-oro: #f59e0b;
   --vuelo-cristal: rgba(255, 255, 255, 0.82);
   background:
-    linear-gradient(120deg, rgba(255, 255, 255, 0.55) 0 18%, transparent 18% 100%),
-    linear-gradient(145deg, #fff7fb 0%, #eef2ff 48%, #fdf2f8 100%);
+    radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.9), transparent 26%),
+    radial-gradient(circle at 82% 22%, rgba(124, 58, 237, 0.12), transparent 30%),
+    linear-gradient(145deg, #fff8fb 0%, #f5f0ff 52%, #fff1f7 100%);
 }
 
 .vuelo-experiencia {
   min-height: 100dvh;
   position: relative;
   padding: clamp(22px, 4vw, 54px);
-  color: #3f2440;
+  color: #ffc5d7;
 }
 
 .vuelo-cielo {
@@ -106,10 +107,17 @@
   border: 1px solid rgba(190, 24, 93, 0.2);
   background: rgba(255, 255, 255, 0.72);
   color: var(--texto-medio);
+  cursor: pointer;
+  font-family: var(--fuente-cuerpo);
   font-size: 0.78rem;
   font-weight: 900;
   box-shadow: 0 8px 18px rgba(76, 29, 149, 0.06);
   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vuelo-punto:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(176, 24, 88, 0.16);
 }
 
 .vuelo-punto.activo {
@@ -117,6 +125,11 @@
   color: white;
   box-shadow: 0 10px 24px rgba(190, 24, 93, 0.22);
   transform: translateY(-1px) scale(1.04);
+}
+
+.vuelo-punto:focus-visible {
+  outline: 3px solid rgba(245, 158, 11, 0.55);
+  outline-offset: 3px;
 }
 
 .vuelo-ruta-visual {
@@ -139,6 +152,14 @@
   letter-spacing: 2px;
   text-align: center;
   box-shadow: 0 10px 24px rgba(76, 29, 149, 0.08);
+  transition: transform 0.22s ease, color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ruta-ciudad.activa {
+  background: linear-gradient(135deg, var(--vuelo-magenta), var(--vuelo-violeta));
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(176, 24, 88, 0.22);
 }
 
 .ruta-linea {
@@ -155,7 +176,7 @@
   inset: 0;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
   transform: translateX(-100%);
-  animation: rutaBrillo 3.6s ease-in-out infinite;
+  animation: rutaBrillo 4.8s ease-in-out infinite;
 }
 
 .ruta-avion {
@@ -166,7 +187,7 @@
   transform: translateY(-50%);
   color: var(--vuelo-violeta);
   text-shadow: 0 5px 18px rgba(124, 58, 237, 0.35);
-  animation: avionRuta 4.2s ease-in-out infinite;
+  animation: avionRuta 5.4s ease-in-out infinite;
 }
 
 .ruta-linea.segunda .ruta-avion {
@@ -221,7 +242,7 @@
 .vuelo-paso h2,
 .detalles-cabecera h3 {
   font-family: var(--fuente-titulo);
-  color: var(--vuelo-magenta);
+  color: var(--color: #a6f00f;); ............................
   line-height: 1.15;
 }
 
@@ -234,6 +255,21 @@
   color: var(--texto-medio);
   font-size: clamp(1rem, 2.5vw, 1.18rem);
   line-height: 1.75;
+}
+
+.paso-mensaje {
+  max-width: 58ch;
+  margin: 0 auto;
+}
+
+.paso-mensaje.destacado {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border: 1px solid rgba(176, 24, 88, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--vuelo-tinta);
+  box-shadow: 0 12px 30px rgba(76, 29, 149, 0.08);
 }
 
 .btn-vuelo {
@@ -294,14 +330,16 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  margin-top: 22px;
+  margin: 22px auto 0;
+  max-width: 620px;
 }
 
 .pista-grid div {
+  min-height: 112px;
   padding: 16px;
-  border: 1px solid rgba(190, 24, 93, 0.08);
+  border: 1px solid rgba(176, 24, 88, 0.11);
   border-radius: 18px;
-  background: linear-gradient(145deg, #fff7fb, #f3e8ff);
+  background: rgba(255, 255, 255, 0.86);
   text-align: left;
   box-shadow: 0 12px 28px rgba(76, 29, 149, 0.07);
 }
@@ -318,10 +356,14 @@
   text-transform: uppercase;
 }
 
+.boarding-label {
+  color: var(--vuelo-violeta);
+}
+
 .pista-grid strong {
   display: block;
   margin-top: 5px;
-  color: var(--rosa-fuerte);
+  color: var(--vuelo-noche);
   font-size: 1.8rem;
   letter-spacing: 2px;
 }
@@ -340,11 +382,10 @@
   gap: 0;
   margin: 24px auto 16px;
   overflow: hidden;
-  border-radius: 26px;
+  border-radius: 20px;
   border: 1px solid rgba(49, 46, 129, 0.1);
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 247, 251, 0.92)),
-    white;
+    linear-gradient(90deg, #ffffff 0%, #fff9fc 68%, #f3e8ff 100%);
   box-shadow: 0 22px 58px rgba(76, 29, 149, 0.16);
   text-align: left;
 }
@@ -428,7 +469,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 14px;
-  background: linear-gradient(180deg, #fce7f3, #e9d5ff);
+  background: linear-gradient(180deg, #fdf2f8, #ede9fe);
   border-left: 2px dashed rgba(190, 24, 93, 0.2);
 }
 
@@ -496,12 +537,11 @@
 
 .detalle-card {
   display: none;
-  min-height: 180px;
+  min-height: 176px;
   padding: clamp(22px, 4vw, 34px);
-  border: 1px solid rgba(190, 24, 93, 0.1);
+  border: 1px solid rgba(176, 24, 88, 0.11);
   border-radius: 24px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 247, 251, 0.8));
+  background: rgba(255, 255, 255, 0.86);
   box-shadow: 0 18px 48px rgba(76, 29, 149, 0.1);
 }
 
@@ -533,6 +573,12 @@
   color: var(--vuelo-tinta);
   font-size: clamp(1rem, 2.5vw, 1.16rem);
   line-height: 1.8;
+}
+
+.vuelo-firma {
+  margin-top: 10px;
+  font-weight: 900;
+  color: var(--vuelo-magenta) !important;
 }
 
 .info-importante {
@@ -642,16 +688,71 @@
   }
 
   .detalle-carrusel {
-    grid-template-columns: 1fr;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    gap: 8px;
   }
 
   .detalle-nav {
+    align-self: center;
     justify-self: center;
+    width: 40px;
+    height: 40px;
   }
 
   .btn-vuelo {
     width: 100%;
+    max-width: 360px;
+    display: block;
+    margin-inline: auto;
     padding-inline: 18px;
+  }
+}
+
+@media (max-width: 430px) {
+  .vuelo-experiencia {
+    padding: 12px;
+  }
+
+  .vuelo-panel {
+    gap: 14px;
+    padding-top: 10px;
+  }
+
+  .vuelo-ruta-visual {
+    gap: 5px;
+  }
+
+  .ruta-ciudad {
+    min-width: 52px;
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
+
+  .ruta-linea {
+    height: 30px;
+  }
+
+  .vuelo-paso {
+    padding: 18px 14px;
+  }
+
+  .vuelo-paso h2 {
+    font-size: clamp(1.55rem, 9vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  .vuelo-paso p {
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .pista-grid div {
+    min-height: 96px;
+    padding: 14px;
+  }
+
+  .boarding-route {
+    font-size: clamp(1.28rem, 8vw, 1.85rem);
   }
 }
 

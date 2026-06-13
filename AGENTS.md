@@ -33,7 +33,12 @@ pero compatible con GitHub Pages.
 
 ## Estructura actual
 
-- index.html: página principal.
+- index.html: entrada principal ligera; no debe volver a contener todo el HTML de las secciones.
+- js/secciones/portada.js: HTML de la portada inicial.
+- js/secciones/menu.js: HTML del menu lateral Baulito recuerdos.
+- js/secciones/cumpleanos.js: HTML de la experiencia de cumpleaños.
+- js/secciones/regalo-vuelo.js: HTML de la experiencia Regalo / Vuelo.
+- js/secciones.js: cargador que arma la página desde los fragmentos anteriores sin fetch ni módulos.
 - css/app-shell.css: portada, menú lateral, layout principal y sección Regalo / Vuelo.
 - css/style.css: estilos, responsive, tipografías y animaciones CSS de la experiencia de cumpleaños.
 - js/layout.js: portada, menú lateral y navegación entre secciones principales.
@@ -55,6 +60,9 @@ pero compatible con GitHub Pages.
 - Optimizar para celular y escritorio.
 - Crear archivos nuevos cuando eso mantenga el proyecto más claro.
 - No volver a apilar en un solo archivo la lógica o estilos de responsabilidades distintas.
+- No volver a apilar todo el HTML en index.html; editar los fragmentos en js/secciones/.
+- Mantener el orden de scripts: primero js/secciones/*.js, luego js/secciones.js, después la lógica.
+- No usar fetch, type="module" ni imports para cargar secciones, porque debe funcionar abriendo index.html directamente.
 - Mantener separada la capa "app shell" (portada, menú, secciones principales) de la experiencia de cumpleaños.
 
 ## Verificación antes de terminar

@@ -307,30 +307,50 @@ function iniciarContador() {
   // Detener cualquier contador anterior
   if (_intervaloContador) clearInterval(_intervaloContador);
 
-  const fechaInicio = new Date('2025-04-03T00:00:00');
+  const fechaInicio = new Date('2025-04-03T20:00:00-05:00');
+
+  function escribirContador({ anios, meses, dias, horas, minutos }) {
+    document.getElementById('contAnios').textContent = anios;
+    document.getElementById('contMeses').textContent = meses;
+    document.getElementById('contDias').textContent = dias;
+    document.getElementById('contHoras').textContent = horas;
+    document.getElementById('contMinutos').textContent = minutos;
+  }
+
+  function calcularTiempoJuntos(ahora) {
+    if (ahora < fechaInicio) {
+      return { anios: 0, meses: 0, dias: 0, horas: 0, minutos: 0 };
+    }
+
+    let anios = ahora.getFullYear() - fechaInicio.getFullYear();
+    const cursor = new Date(fechaInicio);
+    cursor.setFullYear(fechaInicio.getFullYear() + anios);
+
+    if (cursor > ahora) {
+      anios--;
+      cursor.setFullYear(fechaInicio.getFullYear() + anios);
+    }
+
+    let meses = 0;
+    while (true) {
+      const siguienteMes = new Date(cursor);
+      siguienteMes.setMonth(cursor.getMonth() + 1);
+      if (siguienteMes > ahora) break;
+      cursor.setMonth(cursor.getMonth() + 1);
+      meses++;
+    }
+
+    const totalMinutos = Math.floor((ahora - cursor) / 60000);
+    const dias = Math.floor(totalMinutos / 1440);
+    const horas = Math.floor((totalMinutos % 1440) / 60);
+    const minutos = totalMinutos % 60;
+
+    return { anios, meses, dias, horas, minutos };
+  }
 
   function actualizar() {
     const ahora = new Date();
-    const diff = ahora - fechaInicio; // milisegundos
-
-    if (diff < 0) {
-      // Si la fecha es en el futuro (no debería pasar)
-      document.getElementById('contDias').textContent = '0';
-      return;
-    }
-
-    const totalSegundos = Math.floor(diff / 1000);
-    const segundos = totalSegundos % 60;
-    const totalMinutos = Math.floor(totalSegundos / 60);
-    const minutos  = totalMinutos % 60;
-    const totalHoras = Math.floor(totalMinutos / 60);
-    const horas    = totalHoras % 24;
-    const dias     = Math.floor(totalHoras / 24);
-
-    document.getElementById('contDias').textContent     = dias;
-    document.getElementById('contHoras').textContent    = horas;
-    document.getElementById('contMinutos').textContent  = minutos;
-    document.getElementById('contSegundos').textContent = segundos;
+    escribirContador(calcularTiempoJuntos(ahora));
   }
 
   actualizar(); // llamada inmediata

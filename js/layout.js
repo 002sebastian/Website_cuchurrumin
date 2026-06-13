@@ -11,15 +11,24 @@ function configurarLayoutPrincipal() {
   const btnMenuToggle = document.getElementById('btnMenuToggle');
   const opcionesMenu = document.querySelectorAll('.menu-opcion');
   const consultaMovil = window.matchMedia('(max-width: 760px)');
+  const menuBackdrop = document.createElement('button');
+
+  menuBackdrop.className = 'menu-backdrop';
+  menuBackdrop.type = 'button';
+  menuBackdrop.setAttribute('aria-label', 'Cerrar menu');
+  menuBackdrop.setAttribute('aria-hidden', 'true');
+  experiencia.insertBefore(menuBackdrop, menu.nextElementSibling);
 
   function definirMenuColapsado(colapsado) {
     menu.classList.toggle('colapsado', colapsado);
     experiencia.classList.toggle('menu-colapsado', colapsado);
     btnMenuToggle.setAttribute('aria-expanded', String(!colapsado));
     btnMenuToggle.setAttribute('aria-label', colapsado ? 'Expandir menu' : 'Colapsar menu');
+    menuBackdrop.setAttribute('aria-hidden', String(colapsado));
+    menuBackdrop.tabIndex = colapsado ? -1 : 0;
   }
 
-  definirMenuColapsado(consultaMovil.matches);
+  definirMenuColapsado(true);
 
   btnMojarra.addEventListener('click', () => {
     portada.classList.add('oculto-app');
@@ -31,6 +40,10 @@ function configurarLayoutPrincipal() {
     definirMenuColapsado(!menu.classList.contains('colapsado'));
   });
 
+  menuBackdrop.addEventListener('click', () => {
+    definirMenuColapsado(true);
+  });
+
   opcionesMenu.forEach(opcion => {
     opcion.addEventListener('click', () => {
       cambiarSeccionPrincipal(opcion.dataset.seccion);
@@ -38,8 +51,8 @@ function configurarLayoutPrincipal() {
     });
   });
 
-  consultaMovil.addEventListener('change', (event) => {
-    definirMenuColapsado(event.matches);
+  consultaMovil.addEventListener('change', () => {
+    definirMenuColapsado(true);
   });
 }
 
